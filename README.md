@@ -123,5 +123,5 @@ This project is proprietary and confidential.
 
 ## Support
 
-For support, email info@newscenarictravels.com or contact us through the website.
+For support, email support@newscenarictravels.in or contact us through the website at https://newscenarictravels.in.
 

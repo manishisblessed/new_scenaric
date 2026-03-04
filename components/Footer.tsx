@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { FiMail, FiPhone, FiMapPin, FiFacebook, FiTwitter, FiInstagram, FiLinkedin } from 'react-icons/fi'
+import { FaWhatsapp } from 'react-icons/fa'
+import { CONTACT, SITE_URL } from '@/lib/constants'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -53,16 +55,16 @@ export default function Footer() {
               Your trusted partner for premium travel experiences. We offer world-class tour, travel, and transport services.
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="text-gray-400 hover:text-gold-400 transition-colors">
+              <a href={`${SITE_URL}`} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gold-400 transition-colors" aria-label="Facebook">
                 <FiFacebook size={20} />
               </a>
-              <a href="#" className="text-gray-400 hover:text-gold-400 transition-colors">
+              <a href={`${SITE_URL}`} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gold-400 transition-colors" aria-label="Twitter">
                 <FiTwitter size={20} />
               </a>
-              <a href="#" className="text-gray-400 hover:text-gold-400 transition-colors">
+              <a href={`${SITE_URL}`} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gold-400 transition-colors" aria-label="Instagram">
                 <FiInstagram size={20} />
               </a>
-              <a href="#" className="text-gray-400 hover:text-gold-400 transition-colors">
+              <a href={`${SITE_URL}`} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gold-400 transition-colors" aria-label="LinkedIn">
                 <FiLinkedin size={20} />
               </a>
             </div>
@@ -109,20 +111,31 @@ export default function Footer() {
               <li className="flex items-start space-x-3">
                 <FiMapPin className="text-gold-400 mt-1 flex-shrink-0" />
                 <span className="text-sm">
-                  Your Address Here<br />
-                  City, State, ZIP Code
+                  {CONTACT.companyName}<br />
+                  {CONTACT.address}
                 </span>
               </li>
               <li className="flex items-center space-x-3">
                 <FiPhone className="text-gold-400 flex-shrink-0" />
-                <a href="tel:+1234567890" className="text-sm hover:text-gold-400 transition-colors">
-                  +1 (234) 567-890
+                <a href={`tel:${CONTACT.phoneTel}`} className="text-sm hover:text-gold-400 transition-colors">
+                  {CONTACT.phoneFormatted}
+                </a>
+              </li>
+              <li className="flex items-center space-x-3">
+                <FaWhatsapp className="text-gold-400 flex-shrink-0" size={18} />
+                <a
+                  href={`https://wa.me/${CONTACT.whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm hover:text-gold-400 transition-colors"
+                >
+                  WhatsApp: {CONTACT.phoneFormatted}
                 </a>
               </li>
               <li className="flex items-center space-x-3">
                 <FiMail className="text-gold-400 flex-shrink-0" />
-                <a href="mailto:info@newscenarictravels.com" className="text-sm hover:text-gold-400 transition-colors">
-                  info@newscenarictravels.com
+                <a href={`mailto:${CONTACT.email}`} className="text-sm hover:text-gold-400 transition-colors">
+                  {CONTACT.email}
                 </a>
               </li>
             </ul>
@@ -147,6 +160,17 @@ export default function Footer() {
               © {currentYear} New Scenaric Travels. All rights reserved.
             </p>
           </div>
+          <p className="text-sm text-center text-gray-500 mt-6">
+            Made by{' '}
+            <a
+              href="https://www.shahworks.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-400 hover:text-gold-400 transition-colors"
+            >
+              Shah Works
+            </a>
+          </p>
         </div>
       </div>
     </footer>

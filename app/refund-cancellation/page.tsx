@@ -3,6 +3,8 @@ export const metadata = {
   description: 'Refund and Cancellation Policy for New Scenaric Travels',
 }
 
+import { CONTACT } from '@/lib/constants'
+
 export default function RefundCancellation() {
   return (
     <div className="pt-20">
@@ -92,8 +94,11 @@ export default function RefundCancellation() {
               To cancel a booking or request a refund, please contact us:
             </p>
             <p className="text-gray-700">
-              Email: info@newscenarictravels.com<br />
-              Phone: +1 (234) 567-890<br />
+              {CONTACT.companyName}<br />
+              {CONTACT.address}<br />
+              Email: <a href={`mailto:${CONTACT.email}`} className="text-gold-600 hover:text-gold-700">{CONTACT.email}</a><br />
+              Phone: <a href={`tel:${CONTACT.phoneTel}`} className="text-gold-600 hover:text-gold-700">{CONTACT.phoneFormatted}</a><br />
+              WhatsApp: <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer" className="text-gold-600 hover:text-gold-700">{CONTACT.phoneFormatted}</a><br />
               <br />
               Please include your booking reference number in all communications.
             </p>

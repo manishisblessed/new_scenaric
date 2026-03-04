@@ -2,7 +2,9 @@
 
 import { useState, FormEvent, useEffect } from 'react'
 import { FiMail, FiPhone, FiMapPin, FiSend } from 'react-icons/fi'
+import { FaWhatsapp } from 'react-icons/fa'
 import emailjs from '@emailjs/browser'
+import { CONTACT } from '@/lib/constants'
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -105,8 +107,8 @@ export default function Contact() {
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-1">Address</h3>
                     <p className="text-gray-600">
-                      Your Address Here<br />
-                      City, State, ZIP Code
+                      {CONTACT.companyName}<br />
+                      {CONTACT.address}
                     </p>
                   </div>
                 </div>
@@ -116,8 +118,24 @@ export default function Contact() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-1">Phone</h3>
-                    <a href="tel:+1234567890" className="text-gold-600 hover:text-gold-700">
-                      +1 (234) 567-890
+                    <a href={`tel:${CONTACT.phoneTel}`} className="text-gold-600 hover:text-gold-700">
+                      {CONTACT.phoneFormatted}
+                    </a>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-4">
+                  <div className="flex-shrink-0 w-12 h-12 bg-gold-100 text-gold-600 rounded-lg flex items-center justify-center">
+                    <FaWhatsapp className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-gray-900 mb-1">WhatsApp</h3>
+                    <a
+                      href={`https://wa.me/${CONTACT.whatsapp}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-gold-600 hover:text-gold-700"
+                    >
+                      {CONTACT.phoneFormatted}
                     </a>
                   </div>
                 </div>
@@ -127,8 +145,8 @@ export default function Contact() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-1">Email</h3>
-                    <a href="mailto:info@newscenarictravels.com" className="text-gold-600 hover:text-gold-700">
-                      info@newscenarictravels.com
+                    <a href={`mailto:${CONTACT.email}`} className="text-gold-600 hover:text-gold-700">
+                      {CONTACT.email}
                     </a>
                   </div>
                 </div>
@@ -182,7 +200,7 @@ export default function Contact() {
                       value={formData.phone}
                       onChange={handleChange}
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-transparent"
-                      placeholder="+1 (234) 567-890"
+                      placeholder="e.g. 9876543210"
                     />
                   </div>
                   <div>
